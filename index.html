@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17152f"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>DREAM MIND</title><link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#111027;--panel:#1d1a3d;--panel2:#24204a;--ink:#f7f3ff;--muted:#b8b1d5;--line:#403967;--violet:#aa8cff;--pink:#eea9d4;--cyan:#9bd9e8;--gold:#e8c88e;--good:#a9dfc7;--shadow:0 12px 32px #08071980}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#51407866,transparent 42%),radial-gradient(ellipse at 0% 40%,#392d6655,transparent 40%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 17px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:23px 2px 17px}.brand{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:800}.subbrand{font-size:11px;color:var(--muted);margin-top:4px}.avatar{width:38px;height:38px;border:1px solid #806eae;border-radius:14px;display:grid;place-items:center;background:#29234c;color:var(--gold)}
+h1{font-size:27px;line-height:1.28;margin:10px 0 7px;letter-spacing:-.7px}h2{font-size:18px;margin:0 0 12px}h3{font-size:14px;margin:0 0 7px}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.6}.hero{padding:22px;border-radius:25px;background:linear-gradient(135deg,#302653,#211d43 60%,#32254f);border:1px solid #66558d;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"✧";position:absolute;right:20px;top:9px;font-size:70px;color:#d4b8ff25}.hero p{color:#d0c8e8;line-height:1.6;font-size:13px;max-width:80%}.btn{border:0;border-radius:14px;padding:13px 16px;background:linear-gradient(110deg,#a58aff,#d99ad4);color:#1b1732;font-weight:800}.btn.secondary{background:#332d59;color:#f6efff;border:1px solid #5a4c82}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.full{width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0}.tile,.card{background:linear-gradient(145deg,#211e43,#191735);border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:0 7px 20px #09081a35}.tile{min-height:118px;text-align:left}.tile .ico{font-size:22px;margin-bottom:11px}.tile b{display:block;font-size:14px}.tile span{font-size:11px;color:var(--muted);display:block;margin-top:5px;line-height:1.45}.section{margin:23px 0}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.pill{display:inline-flex;padding:6px 10px;border-radius:99px;background:#39305e;color:#d9caff;font-size:11px;margin:3px 4px 3px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:13px 10px;background:#211e43;border:1px solid var(--line);border-radius:15px}.stat strong{font-size:22px;display:block;color:var(--gold)}.stat span{font-size:10px;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#17152fee;backdrop-filter:blur(18px);border-top:1px solid #41385f;padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}nav .navinner{width:min(760px,100%);display:flex;justify-content:space-around}nav button{background:none;border:0;color:#a9a1c8;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 8px}nav button.active{color:#d8baff}nav i{font-style:normal;font-size:19px}
+.view{display:none}.view.active{display:block}.field{margin:14px 0}.field label{display:block;font-size:12px;color:#d8d0ee;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border-radius:13px;border:1px solid #514774;background:#171530;color:var(--ink);padding:12px;outline:none}.field textarea{min-height:110px;resize:vertical;line-height:1.6}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid #514774;background:#211d40;border-radius:99px;padding:8px 11px;color:#c9c1df;font-size:12px}.chip.on{background:#55447e;border-color:#b39aff;color:white}.record{padding:14px;border:1px solid var(--line);background:#211e43;border-radius:16px;margin:9px 0}.recordtop{display:flex;justify-content:space-between;gap:8px}.record p{font-size:13px;line-height:1.6;color:#d2cbe4;white-space:pre-wrap}.empty{text-align:center;padding:28px 14px;color:var(--muted);border:1px dashed #514774;border-radius:16px;font-size:13px;line-height:1.7}
+.insight{border:1px solid #67548b;background:linear-gradient(145deg,#302650,#211d40);border-radius:18px;padding:16px;margin:10px 0}.insight .tag{color:var(--gold);font-size:11px}.insight p{font-size:13px;line-height:1.65;color:#ddd5ef}.bar{height:7px;background:#383154;border-radius:10px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#9a83ee,#e3a7d3);border-radius:10px}.notice{font-size:11px;line-height:1.6;color:#bcb4d6;background:#1c1937;border-radius:13px;padding:12px;margin:12px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.right{margin-left:auto}.hidden{display:none!important}
+@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<div class="app">
+<header><div><div class="brand">DREAM MIND</div><div class="subbrand">꿈을 기록하고, 내면의 패턴을 발견하다</div></div><div class="avatar">✧</div></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><div class="pill">오늘의 내면 탐구</div><h1>꿈을 기록하는 순간,<br>더 깊은 나를 만납니다.</h1><p>꿈속 감정과 반복되는 장면을 천천히 살펴보세요. 정답을 정해두지 않고, 나만의 의미를 발견해 갑니다.</p><button class="btn" onclick="show('write')">✧ 꿈 기록 시작하기</button></div>
+<div class="section"><div class="sectionhead"><h2>나의 꿈 기록</h2><span class="muted small" id="todayLabel"></span></div><div class="stats"><div class="stat"><strong id="countStat">0</strong><span>전체 기록</span></div><div class="stat"><strong id="emotionStat">—</strong><span>자주 느낀 감정</span></div><div class="stat"><strong id="patternStat">0</strong><span>반복 패턴</span></div></div></div>
+<div class="section"><h2>내면 탐색</h2><div class="grid">
+<button class="tile" onclick="show('inner')"><div class="ico">◈</div><b>두려움과 회피</b><span>반복되는 감정에서 불안·회피 단서 살펴보기</span></button>
+<button class="tile" onclick="show('inner')"><div class="ico">✧</div><b>욕구와 바람</b><span>내가 원하는 것과 중요하게 여기는 가치</span></button>
+<button class="tile" onclick="show('analysis')"><div class="ico">⌘</div><b>무의식 연결 지도</b><span>꿈에 반복해서 등장하는 감정과 키워드</span></button>
+<button class="tile" onclick="show('growth')"><div class="ico">❖</div><b>성장 리포트</b><span>시간에 따른 감정과 관점의 변화</span></button>
+</div></div>
+<div class="section"><div class="sectionhead"><h2>최근 기록</h2><button class="btn ghost" onclick="show('records')">전체 보기</button></div><div id="recentList"></div></div>
+</section>
+
+<section id="write" class="view">
+<h1>꿈 기록</h1><p class="muted small">기억나는 장면부터 편하게 적어보세요. 완벽하게 기억하지 않아도 괜찮아요.</p>
+<div class="card">
+<div class="field"><label>꿈 제목</label><input id="dreamTitle" placeholder="예: 끝없이 이어지는 복도"></div>
+<div class="field"><label>꿈의 내용</label><textarea id="dreamBody" placeholder="꿈에서 어떤 일이 있었나요?"></textarea></div>
+<div class="field"><label>꿈속에서 느낀 감정 (여러 개 선택)</label><div class="chips" id="emotionChips"></div></div>
+<div class="field"><label>감정의 강도 <span id="intensityLabel">5</span>/10</label><input id="intensity" type="range" min="1" max="10" value="5" oninput="intensityLabel.textContent=this.value"></div>
+<div class="field"><label>꿈에서 깬 직후의 기분</label><select id="afterMood"><option>평온함</option><option>불안함</option><option>슬픔</option><option>기쁨</option><option>혼란스러움</option><option>두려움</option><option>설렘</option><option>무덤덤함</option></select></div>
+<div class="field"><label>반복해서 나온 인물·장소·상징·행동 (쉼표로 구분)</label><input id="keywords" placeholder="예: 낯선 집, 물, 도망, 가족"></div>
+<div class="field"><label>최근 현실에서 있었던 일이나 마음에 걸리는 것 (선택)</label><textarea id="reality" placeholder="꿈과 연결될 것 같은 현실의 경험이나 생각"></textarea></div>
+<div class="field"><label>나만의 해석 또는 떠오르는 생각 (선택)</label><textarea id="myMeaning" placeholder="이 꿈을 떠올리면 어떤 생각이 드나요?"></textarea></div>
+<button class="btn full" onclick="saveDream()">기록 저장하기</button>
+</div>
+</section>
+
+<section id="records" class="view"><h1>꿈 기록 모아보기</h1><p class="muted small">기록을 다시 읽으며 반복되는 장면과 감정을 발견해 보세요.</p><div id="allRecords"></div></section>
+
+<section id="analysis" class="view"><h1>무의식 연결 지도</h1><p class="muted small">반복된 감정과 키워드를 기록 근거와 함께 보여줍니다.</p><div id="analysisContent"></div></section>
+
+<section id="inner" class="view">
+<h1>내면 탐색</h1><p class="muted small">꿈을 통해 두려움, 회피, 욕구, 갈등의 가능성을 살펴봅니다.</p>
+<div class="notice">중요: 꿈의 상징은 사람마다 의미가 달라요. 아래 내용은 진단이나 확정된 무의식 해석이 아니라, 기록에서 반복되는 단서를 바탕으로 만든 탐색 가설입니다. 맞지 않으면 언제든 수정하거나 무시해도 됩니다.</div>
+<div class="row"><button class="btn" onclick="runInner()">내 기록에서 패턴 찾기</button><span class="muted small" id="innerCount"></span></div>
+<div id="innerContent"><div class="empty">꿈 기록이 쌓이면 이곳에서 두려움·회피·욕구·결핍·갈등·감정의 반복 단서를 탐색할 수 있어요.</div></div>
+</section>
+
+<section id="growth" class="view"><h1>성장 리포트</h1><p class="muted small">시간이 지나며 감정과 꿈의 주제가 어떻게 달라지는지 살펴봅니다.</p><div id="growthContent"></div></section>
+
+<section id="settings" class="view"><h1>설정 및 백업</h1><div class="card">
+<h2>내 기록 관리</h2><p class="muted small">기록은 현재 사용 중인 브라우저 기기에 저장됩니다. 앱 데이터를 지우거나 기기를 바꾸기 전 JSON 백업을 권장합니다.</p>
+<div class="row"><button class="btn" onclick="exportData()">JSON 백업 내보내기</button><label class="btn secondary">백업 복원<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div>
+<div class="field"><label>선택적 AI 분석 서버 주소</label><input id="aiEndpoint" placeholder="https://your-secure-server.example/analyze"></div><p class="small muted">AI 서버를 연결하지 않아도 기록과 기본 패턴 탐색은 작동합니다. API 키를 이 앱에 직접 입력하거나 HTML에 넣지 마세요. AI 분석을 쓰려면 별도의 보안 서버가 필요합니다.</p>
+<button class="btn secondary" onclick="saveEndpoint()">서버 주소 저장</button>
+</div><div class="notice">오프라인에서도 기록·수정·검색·기본 패턴 탐색이 가능합니다. 생성형 AI 분석은 별도 서버와 인터넷 연결이 필요합니다.</div></section>
+</main></div>
+<nav><div class="navinner">
+<button class="active" data-view="home" onclick="show('home')"><i>⌂</i>홈</button>
+<button data-view="write" onclick="show('write')"><i>＋</i>기록</button>
+<button data-view="analysis" onclick="show('analysis')"><i>⌘</i>분석</button>
+<button data-view="inner" onclick="show('inner')"><i>◈</i>내면 탐색</button>
+<button data-view="settings" onclick="show('settings')"><i>⚙</i>설정</button>
+</div></nav>
+<script>
+const KEY='dreammind_v3_records', EMOTIONS=['행복','평온','사랑','설렘','경이로움','신비로움','두려움','불안','슬픔','분노','외로움','혼란','안도','수치심','그리움','호기심'];
+let records=JSON.parse(localStorage.getItem(KEY)||'[]'), selected=new Set(), editingId=null;
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(records));refresh()}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='analysis')renderAnalysis();if(id==='inner')runInner();if(id==='growth')renderGrowth();if(id==='records')renderRecords();window.scrollTo(0,0)}
+function init(){ $('todayLabel').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'});$('emotionChips').innerHTML=EMOTIONS.map(e=>`<button type="button" class="chip" onclick="toggleEmotion(this,'${e}')">${e}</button>`).join('');$('aiEndpoint').value=localStorage.getItem('dreammind_endpoint')||'';refresh()}
+function toggleEmotion(el,e){if(selected.has(e)){selected.delete(e);el.classList.remove('on')}else{selected.add(e);el.classList.add('on')}}
+function saveDream(){let body=$('dreamBody').value.trim();if(!body){alert('꿈의 내용을 한 줄이라도 적어주세요.');return}
+let item={id:editingId||Date.now(),date:new Date().toISOString(),title:$('dreamTitle').value.trim()||'제목 없는 꿈',body,emotions:[...selected],intensity:+$('intensity').value,afterMood:$('afterMood').value,keywords:$('keywords').value.split(',').map(x=>x.trim()).filter(Boolean),reality:$('reality').value.trim(),meaning:$('myMeaning').value.trim()};
+if(editingId){let i=records.findIndex(r=>r.id===editingId);if(i>=0)records[i]=item;editingId=null}else records.unshift(item);
+persist();clearForm();show('home');}
+function clearForm(){['dreamTitle','dreamBody','keywords','reality','myMeaning'].forEach(id=>$(id).value='');selected.clear();document.querySelectorAll('#emotionChips .chip').forEach(c=>c.classList.remove('on'));$('intensity').value=5;$('intensityLabel').textContent='5';}
+function editDream(id){let r=records.find(x=>x.id===id);if(!r)return;editingId=id;show('write');$('dreamTitle').value=r.title;$('dreamBody').value=r.body;$('keywords').value=(r.keywords||[]).join(', ');$('reality').value=r.reality||'';$('myMeaning').value=r.meaning||'';$('intensity').value=r.intensity||5;$('intensityLabel').textContent=$('intensity').value;$('afterMood').value=r.afterMood||'평온함';selected=new Set(r.emotions||[]);document.querySelectorAll('#emotionChips .chip').forEach(c=>c.classList.toggle('on',selected.has(c.textContent)))}
+function deleteDream(id){if(confirm('이 기록을 삭제할까요?')){records=records.filter(r=>r.id!==id);persist()}}
+function card(r){return `<article class="record"><div class="recordtop"><div><b>${esc(r.title)}</b><div class="muted small">${new Date(r.date).toLocaleDateString('ko-KR')}</div></div><div class="row"><button class="btn ghost" onclick="editDream(${r.id})">수정</button><button class="btn ghost" onclick="deleteDream(${r.id})">삭제</button></div></div><p>${esc(r.body)}</p><div>${(r.emotions||[]).map(e=>`<span class="pill">${esc(e)}</span>`).join('')}</div></article>`}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function refresh(){$('countStat').textContent=records.length;let f={};records.forEach(r=>(r.emotions||[]).forEach(e=>f[e]=(f[e]||0)+1));let top=Object.entries(f).sort((a,b)=>b[1]-a[1])[0];$('emotionStat').textContent=top?top[0]:'—';$('patternStat').textContent=countRepeated();$('recentList').innerHTML=records.length?records.slice(0,2).map(card).join(''):'<div class="empty">아직 기록이 없어요.<br>첫 꿈을 기록해 보세요.</div>'}
+function renderRecords(){$('allRecords').innerHTML=records.length?records.map(card).join(''):'<div class="empty">아직 저장된 꿈이 없습니다.</div>'}
+function frequencies(){let f={};records.forEach(r=>[...(r.keywords||[]),...(r.emotions||[])].forEach(k=>{if(k)f[k]=(f[k]||0)+1}));return Object.entries(f).sort((a,b)=>b[1]-a[1])}
+function countRepeated(){return frequencies().filter(x=>x[1]>=2).length}
+function renderAnalysis(){let f=frequencies();let repeated=f.filter(x=>x[1]>=2);$('analysisContent').innerHTML=records.length?`<div class="card"><h2>반복해서 등장한 단서</h2>${repeated.length?repeated.map(([k,n])=>`<div style="margin:13px 0"><div class="row"><b>${esc(k)}</b><span class="muted small right">${n}회</span></div><div class="bar"><span style="width:${Math.min(100,n/records.length*100)}%"></span></div></div>`).join(''):'<p class="muted small">같은 감정이나 키워드가 2회 이상 쌓이면 반복 패턴으로 표시됩니다.</p>'}</div><div class="notice">반복 횟수는 기록 안에 등장한 횟수입니다. 자주 등장한다고 해서 특정한 심리적 의미가 확정되는 것은 아닙니다.</div>`:'<div class="empty">기록을 추가하면 반복 감정과 키워드를 연결해 보여드릴게요.</div>'}
+const patterns=[
+{key:'두려움·불안',type:'fear',terms:['두려움','불안','쫓기','도망','숨','위협','위험','어둠','추락','떨어','갇히','길을 잃','무서'] ,question:'최근 현실에서 안전하지 않거나 통제하기 어렵다고 느낀 순간이 있었나요?'},
+{key:'회피·압박',type:'avoid',terms:['도망','피하','숨','늦','시험','쫓기','마감','못하','실패','혼나','쫓아'] ,question:'미루거나 피하고 있는 대화·결정·상황이 있나요?'},
+{key:'상실·관계',type:'loss',terms:['잃','떠나','헤어','죽','사라','혼자','외로','그리움','가족'] ,question:'요즘 지키고 싶거나 멀어질까 걱정되는 관계나 대상이 있나요?'},
+{key:'욕구·자유',type:'desire',terms:['날아','여행','바다','빛','사랑','행복','설렘','자유','넓은','달리','발견'] ,question:'현실에서 더 많이 경험하고 싶은 감정이나 삶의 모습은 무엇인가요?'},
+{key:'인정·평가',type:'approval',terms:['시험','발표','사람들','쳐다','평가','실수','창피','수치','무대','학교'] ,question:'누군가의 기대나 평가를 의식해 나답게 행동하지 못한 순간이 있었나요?'},
+{key:'갈등·경계',type:'conflict',terms:['싸우','화내','막','문','벽','거절','쫓아내','다투','소리'] ,question:'원하는 것과 해야 한다고 느끼는 것 사이에 충돌이 있나요?'}
+];
+function runInner(){if(!records.length){$('innerContent').innerHTML='<div class="empty">꿈을 2~3개 이상 기록하면 반복되는 단서를 더 잘 살펴볼 수 있어요.<br>한 번의 꿈만으로 두려움을 단정하지 않습니다.</div>';return}
+let corpus=records.map(r=>({r,text:[r.title,r.body,(r.keywords||[]).join(' '),(r.emotions||[]).join(' '),r.reality].join(' ').toLowerCase()}));
+let found=patterns.map(p=>{let matches=corpus.filter(x=>p.terms.some(t=>x.text.includes(t)));return {...p,matches}}).filter(p=>p.matches.length);
+$('innerCount').textContent=`${records.length}개 기록을 살펴봄`;
+$('innerContent').innerHTML=found.length?found.map(p=>`<div class="insight"><div class="tag">탐색 가설 · ${p.matches.length}개 기록에서 단서 발견</div><h2 style="margin:7px 0">${p.key}</h2><p>${p.matches.slice(0,3).map(x=>`• ${esc(x.r.title)} (${new Date(x.r.date).toLocaleDateString('ko-KR')})`).join('<br>')}</p><p><b>스스로에게 던져볼 질문</b><br>${p.question}</p><div class="small muted">이 패턴이 실제 마음과 연결된다고 느끼나요? 그렇지 않다면 다른 의미일 수 있어요.</div><div class="row" style="margin-top:10px"><button class="btn secondary" onclick="feedback('${p.type}','맞는 편')">나와 연결되는 것 같아</button><button class="btn ghost" onclick="feedback('${p.type}','아닌 것 같음')">나와 다를 수 있어</button></div><div class="small muted" id="fb_${p.type}"></div></div>`).join(''):'<div class="empty">아직 반복 패턴이 뚜렷하지 않아요.<br>지금은 발견되지 않았다는 뜻이지, 두려움이나 욕구가 없다는 뜻은 아닙니다.</div>'}
+function feedback(type,val){localStorage.setItem('dm_feedback_'+type,val);$('fb_'+type).textContent='나의 피드백: '+val+' · 이 선택은 기기 안에 저장됩니다.'}
+function renderGrowth(){let by={};records.forEach(r=>{let d=new Date(r.date);let k=`${d.getFullYear()}년 ${d.getMonth()+1}월`;by[k]=(by[k]||[]).concat(r)});let months=Object.entries(by).slice(0,6);$('growthContent').innerHTML=records.length?`<div class="card"><h2>월별 기록 흐름</h2>${months.map(([m,rs])=>`<div class="row" style="margin:13px 0"><b>${m}</b><span class="muted small right">${rs.length}개 기록</span></div><div class="small muted">${[...new Set(rs.flatMap(r=>r.emotions||[]))].slice(0,6).map(e=>`<span class="pill">${esc(e)}</span>`).join('')||'감정 태그 없음'}</div>`).join('')}</div><div class="notice">감정의 변화는 단순히 긍정/부정 점수로 평가하지 않습니다. 다양한 감정을 알아차리고 표현하는 것도 성장의 일부입니다.</div>`:'<div class="empty">기록이 쌓이면 월별 감정과 주제의 변화를 보여드릴게요.</div>'}
+function exportData(){let blob=new Blob([JSON.stringify({app:'DREAM_MIND',version:3,exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dream-mind-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(ev){let file=ev.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let data=JSON.parse(reader.result);let arr=Array.isArray(data)?data:data.records;if(!Array.isArray(arr))throw Error();if(confirm(`${arr.length}개의 기록을 복원할까요? 현재 기록에 추가됩니다.`)){let ids=new Set(records.map(r=>r.id));records=[...arr.filter(r=>!ids.has(r.id)),...records];persist();alert('복원이 완료되었습니다.')}}catch(e){alert('올바른 DREAM MIND 백업 파일이 아닙니다.')}};reader.readAsText(file);ev.target.value=''}
+function saveEndpoint(){localStorage.setItem('dreammind_endpoint',$('aiEndpoint').value.trim());alert('서버 주소를 저장했습니다.')}
+init();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
